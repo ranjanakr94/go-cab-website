@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cab Services by City in Tamil Nadu | RideWay</title>
+  <meta name="description" content="Explore cab services and taxi journeys from cities across Tamil Nadu." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#172033;--muted:#687386;--line:#e8ebf0;--orange:#f47721;--navy:#14233d;--soft:#fff7f0}
+    *{box-sizing:border-box} body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{text-decoration:none;color:inherit}.site-header{height:76px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:50}
+    .header-inner{max-width:1160px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;gap:35px}
+    .brand{display:flex;align-items:center;gap:9px;font:800 22px Manrope,sans-serif;letter-spacing:-1px;white-space:nowrap}
+    .brand-mark{width:37px;height:37px;border-radius:12px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:19px}
+    .brand span:last-child{color:var(--orange)}.navlinks{display:flex;align-items:center;gap:27px;margin-left:auto;font-size:14px;font-weight:600;color:#465064}
+    .navlinks a:hover{color:var(--orange)}.header-actions{display:flex;align-items:center;gap:17px;font-size:14px;font-weight:700}
+    .whatsapp{background:#eaf8ef;color:#168448;padding:10px 15px;border-radius:25px}.signin{color:var(--ink)}
+    .mobile-toggle{display:none;border:0;background:none;font-size:25px}
+    .hero{background:linear-gradient(110deg,#fff8f2 0%,#fff 65%);padding:30px 0 32px;border-bottom:1px solid #f1eee9}
+    .container-main{max-width:1120px;margin:auto;padding:0 22px}.crumb{font-size:13px;color:#8b93a2;margin-bottom:27px}.crumb span{color:#c2c7d0;margin:0 9px}
+    .eyebrow{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px}
+    h1{font:800 clamp(29px,4vw,42px) Manrope,sans-serif;letter-spacing:-1.4px;margin:0 0 10px}
+    .hero p{color:var(--muted);font-size:15px;margin:0;max-width:650px}
+    .search-panel{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;gap:10px;max-width:600px;box-shadow:0 8px 24px rgba(22,34,55,.05)}
+    .search-panel input{border:0;outline:0;flex:1;padding:8px 12px;min-width:0;font-size:14px}.search-icon{color:#929aaa;padding:8px 4px 8px 10px}
+    .search-panel button{background:var(--orange);color:#fff;border:0;border-radius:9px;padding:10px 19px;font-weight:700;font-size:14px}
+    main{padding:34px 0 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+    h2{font:800 23px Manrope,sans-serif;letter-spacing:-.5px;margin:0 0 6px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+    .count{font-size:12px;color:#7c8595;background:#f4f6f8;padding:7px 11px;border-radius:20px;white-space:nowrap}
+    .alphabet{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 21px;border-bottom:1px solid var(--line);margin-bottom:22px}
+    .alphabet a{width:31px;height:31px;border:1px solid #e7eaf0;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#596477;transition:.2s}
+    .alphabet a:hover,.alphabet a.active{background:var(--orange);border-color:var(--orange);color:#fff}
+    .city-group{margin:0 0 25px;scroll-margin-top:100px}.letter{font:800 17px Manrope,sans-serif;color:var(--orange);padding-bottom:10px;border-bottom:1px solid #f0f1f4;margin-bottom:12px}
+    .city-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}
+    .city-link{font-size:14px;color:#384357;padding:9px 2px;border-bottom:1px solid #f2f3f6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .city-link:hover{color:var(--orange)}.city-link span{color:#a5adba;font-size:16px}
+    .empty{padding:30px;border:1px dashed #d8dde5;border-radius:12px;color:var(--muted);text-align:center}
+    .destinations{background:#f8f9fb;padding:46px 0}.destination-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+    .destination-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px}.destination-card h3{font:800 15px Manrope,sans-serif;margin:0 0 12px}
+    .destination-card a{display:block;font-size:13px;color:#5d687b;padding:6px 0}.destination-card a:hover{color:var(--orange)}
+    footer{background:var(--navy);color:#fff;padding:42px 0 20px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+    footer .brand{margin-bottom:13px}footer p,footer a{font-size:13px;color:#c4ccda}footer h4{font:700 14px Manrope,sans-serif;margin:3px 0 14px}footer a{display:block;padding:5px 0}footer a:hover{color:#fff}
+    .copyright{border-top:1px solid #34425a;margin-top:30px;padding-top:17px;color:#aab5c7;font-size:12px;display:flex;justify-content:space-between;gap:10px}
+    .help-fab{position:fixed;right:25px;bottom:24px;border:0;border-radius:30px;background:var(--navy);color:#fff;padding:13px 19px;box-shadow:0 8px 25px #14233d40;font-weight:700;z-index:60}
+    .help-fab b{color:#ffb16e;margin-right:7px}.toast-msg{position:fixed;bottom:82px;right:25px;background:#172033;color:white;padding:13px 17px;border-radius:10px;box-shadow:0 8px 25px #0002;z-index:70;font-size:13px;max-width:300px}
+    @media(max-width:850px){.navlinks{gap:14px}.header-inner{gap:15px}.city-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:650px){.site-header{height:66px}.header-inner{justify-content:space-between}.navlinks,.header-actions{display:none}.mobile-toggle{display:block}.navlinks.open{display:flex;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);box-shadow:0 10px 18px #0000000a}.header-inner:has(.navlinks.open){position:relative}.hero{padding-top:22px}.crumb{margin-bottom:20px}.city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.destination-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.help-fab{right:15px;bottom:15px}.search-panel button{padding:10px 13px}}
+    @media(max-width:390px){.city-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const cityData = {
+ A:["Acharapakkam","Alandur","Ambasamudram","Ambattur","Ambur","Ammoor","Anaiyur","Anakaputhur","Annasalai","Annur","Arakkonam","Arani","Aranthangi","Arcot","Ariyalur","Aruppukkottai","Attur","Auroville","Avadi","Avaniapuram"],
+ B:["Bellikkal","Bhavani","Bodinayakanur","Bommidi"],
+ C:["Chengalpattu","Chengam","Chennai","Chennai Airport","Chettinadu","Cheyyar","Chidambaram","Chinnamanur","Coimbatore","Colachel","Coonoor","Courtallam","Cuddalore","Cumbum"],
+ D:["Devakottai","Devala","Dharapuram","Dharmapuri","Dharmathupatti","Dindigul"],
+ E:["Erode"],
+ G:["Gobichettipalayam","Goundampalayam","Gudalur","Gudiyatham","Gudiyattam","Gummidipundi"],
+ H:["Harur","Hogenakkal","Hosur"],
+ I:["Idappadi","Inam Karur"],
+ J:["Jayankondam","Jolarpet","Jolarpettai Junction"],
+ K:["Kadayanallur","Kallakurichi","Kalpakkam","Kambam","Kancheepuram","Kanchipuram","Kangeyam","Kaniyambadi","Kanyakumari","Karaikudi","Karunguzhi","Karur","Kasipalayam","Kathivakkam","Katpadi","Kattumannarkoil","Kayalpattinam","Keelakarai","Kelamangalam","Kodaikanal","Kodumudi","Kollidam","Komarapalayam","Koothanallur","Kovilpatti","Krishnagiri","Kulithalai","Kumbakonam","Kuniyamuthur","Kurichi","Kuzhithurai"],
+ L:["Lalgudi"],
+ M:["Madhavaram","Madumalai","Madurai","Madurai Junction","Madurantakam","Maduranthakam","Maduravoyal","Mahabalipuram","Manali Tamil Nadu","Manapparai","Mandapam","Mannargudi","Maraimalai Nagar","Marakkanam","Masinagudi","Mayiladuthurai","Mayiladuturai Junction","Melmaruvathur","Melur","Melvisharam","Mettupalayam","Mettur","Minjur","Mudumalai"],
+ N:["Nagapattinam","Nagappattinam","Nagercoil","Nallur","Namakkal","Nanak Jhira Sahib","Nanguneri","Narasingapuram","Nellikuppam","Nelliyalam","Neyveli"],
+ O:["Oddanchatram","Ooty"],
+ P:["Padmanabhapuram","Palani","Palladam","Pallavapuram","Pallipalayam","Pammal","Panruti","Paramakudi","Pattabiram","Pattukkottai","Perambalur","Periyakulam","Periyasemur","Pernampattu","Perundurai","Pollachi","Polur","Ponneri","Poonamallee","Poondi","Porur","Pudukkottai","Puliyankudi","Punjai Puliampatti","Puzhuthivakkam"],
+ R:["Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Rasipuram"],
+ S:["Salem","Samayapuram","Sankarankoil","Sankarankovil","Sathyamangalam","Sattur","Sengottai","Sholinghur","Sholur","Sirkazhi","Sivagangai","Sivakasi","Sriperumbudur","Srirangam","Srivilliputhur","Srivilliputtur","Sulur Road","Surampatti"],
+ T:["Tambaram","Tanjore","Tenkasi","Thanjavur","Thanthoni","Theni","Thindivanam","Thirunallar","Thirupparankundram","Thiruthangal","Thiruthani","Thiruthuraipoondi","Thiruvalangadu","Thiruvannamali","Thiruvarur Junction","Thiruverkadu","Thiruvidaimaruthur","Thoothukudi","Thuraiyur","Thuvakudi","Tindivanam","Tiruchendur","Tiruchengode","Tiruchirappalli","Tirukoilur","Tirumangalam","Tirunelveli","Tirupattur","Tiruppattur","Tiruppur","Tirupur","Tiruttani","Tiruvallur","Tiruvannamalai","Tiruvarur","Tiruverumbur","Tiruvottiyur","Tranquebar","Trichy","Tuticorin"],
+ U:["Udhagamandalam","Udumalaipettai","Udumalaippettai","Ulundurpettai","Unjalur","Usilampatti","Uthukkottai","Uttiramerur"],
+ V:["Vadalur","Vaitheeswaran Koil","Valasaravakkam","Valparai","Vandavasi","Vaniyambadi","Vedanthangal","Vedaranyam","Veerappanchatram","Velampalayam","Velankanni","Vellakoil","Vellore","Vengale","Vikramasingapuram","Vikravandi","Villupuram","Virudhachalam","Virudhunagar","Virudunagar"],
+ W:["Walajapettai","Wellington"], Y:["Yelagiri Hills","Yercaud"]
+};
+const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+function App(){
+ const [query,setQuery]=React.useState("");
+ const [menu,setMenu]=React.useState(false);
+ const [notice,setNotice]=React.useState("");
+ const [active,setActive]=React.useState("");
+ const letters=Object.keys(cityData);
+ const filtered={};
+ letters.forEach(letter=>{
+   const matches=cityData[letter].filter(city=>city.toLowerCase().includes(query.toLowerCase()));
+   if(matches.length) filtered[letter]=matches;
+ });
+ const total=Object.values(cityData).reduce((n,a)=>n+a.length,0);
+ const chooseCity=(city)=>{setNotice(`${city} selected — connect your booking form or city page to continue.`);window.setTimeout(()=>setNotice(""),3500)};
+ const scrollTo=(letter)=>{setActive(letter);document.getElementById("letter-"+letter)?.scrollIntoView({behavior:"smooth",block:"start"})};
+ return <>
+ <header className="site-header"><div className="header-inner">
+  <a className="brand" href="#"><span className="brand-mark">R</span><span>ride<span>way</span></span></a>
+  <nav className={"navlinks "+(menu?"open":"")}><a href="#plan">Plan a trip</a><a href="#packages">Taxi Packages</a><a href="#holidays">Holiday Packages</a><a href="#weddings">Cars for weddings</a><a href="#blog">Blog</a></nav>
+  <div className="header-actions"><a className="whatsapp" href="https://wa.me/" target="_blank">☏ WhatsApp</a><a className="signin" href="#signin">My trips · Sign in</a></div>
+  <button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">☰</button>
+ </div></header>
+ <section className="hero"><div className="container-main">
+  <div className="crumb"><a href="#">Home</a><span>›</span><a href="#cities">Cab cities</a><span>›</span> Tamil Nadu</div>
+  <div className="eyebrow">Choose your pickup city</div>
+  <h1>Cab journeys from Tamil Nadu</h1>
+  <p>Open a city page to explore available journeys from Tamil Nadu.</p>
+  <div className="search-panel"><span className="search-icon">⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search your pickup city..." aria-label="Search city"/><button onClick={()=>document.getElementById("cities").scrollIntoView({behavior:"smooth"})}>Find city</button></div>
+ </div></section>
+ <main className="container-main" id="cities">
+  <div className="section-head"><div><h2>Pickup cities in Tamil Nadu</h2><p>Choose a city to see its cab services and available journeys.</p></div><div className="count">{Object.values(filtered).reduce((n,a)=>n+a.length,0)} cities shown</div></div>
+  <div className="alphabet">{alpha.map(l=><a key={l} className={active===l?"active":""} href={"#letter-"+l} onClick={e=>{e.preventDefault();if(cityData[l])scrollTo(l)}}>{l}</a>)}</div>
+  {Object.keys(filtered).length===0?<div className="empty">No cities found. Try another city name.</div>:Object.entries(filtered).map(([letter,cities])=><section className="city-group" id={"letter-"+letter} key={letter}><div className="letter">{letter}</div><div className="city-grid">{cities.map(city=><a className="city-link" href="#booking" key={city} onClick={e=>{e.preventDefault();chooseCity(city)}}>{city}<span>↗</span></a>)}</div></section>)}
+ </main>
+ <section className="destinations" id="packages"><div className="container-main"><div className="eyebrow">Explore more</div><h2>Our Popular Destinations</h2><div className="destination-grid">
+  <div className="destination-card"><h3>🚖 Round Trip Cab Service</h3><a href="#booking">Chennai to Pondicherry Cab</a><a href="#booking">Coimbatore to Ooty Cab</a><a href="#booking">Madurai to Rameswaram Cab</a><a href="#booking">Salem to Yercaud Cab</a><a href="#booking">Bangalore to Mysore Round-Trip</a></div>
+  <div className="destination-card"><h3>🚕 One-way Taxi Service</h3><a href="#booking">Chennai to Pondicherry Taxi</a><a href="#booking">Madurai to Trichy Taxi</a><a href="#booking">Salem to Coimbatore Taxi</a><a href="#booking">Coimbatore to Chennai Taxi</a><a href="#booking">Tirunelveli to Madurai Taxi</a></div>
+  <div className="destination-card"><h3>📍 Local City Taxi</h3><a href="#booking">Book Taxi Service in Chennai</a><a href="#booking">Book Taxi Service in Coimbatore</a><a href="#booking">Book Taxi Service in Madurai</a><a href="#booking">Book Taxi Service in Salem</a><a href="#booking">Book Taxi Service in Trichy</a></div>
+ </div></div></section>
+ <footer><div className="container-main"><div className="footer-grid">
+  <div><a className="brand" href="#"><span className="brand-mark">R</span><span style={{color:"#fff"}}>ride<span>way</span></span></a><p>Comfortable one-way cabs, round-trip taxis, airport transfers and local rentals across Tamil Nadu.</p></div>
+  <div><h4>Services</h4><a href="#packages">Outstation cabs</a><a href="#packages">Airport transfers</a><a href="#packages">Tempo Traveller</a><a href="#packages">Wedding cars</a></div>
+  <div><h4>Explore</h4><a href="#cities">Cab cities</a><a href="#packages">Popular routes</a><a href="#holidays">Holiday packages</a><a href="#blog">Travel blog</a></div>
+  <div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact & support</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
+ </div><div className="copyright"><span>© 2026 RideWay · All rights reserved.</span><span>24×7 customer support</span></div></div></footer>
+ <button className="help-fab" onClick={()=>setNotice("Hello! Our trip support team can help with routes, fares and bookings.")}><b>✦</b> Need help?</button>
+ {notice&&<div className="toast-msg" role="status">{notice}</div>}
+ </>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
